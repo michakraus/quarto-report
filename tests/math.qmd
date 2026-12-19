@@ -39,6 +39,14 @@ $$ {#eq-nolimits}
 Norm: $\| z_n - z(t_n) \| \le C h$. Paired form: $\lVert z \rVert \le 1$. Growing form: $\left\| \frac{z}{2} \right\| \le 1$.
 Operator: $\operatorname{tr} A = \sum_i A_{ii}$ and $\operatorname*{arg\,min}_x f$.
 
+# Fixed-size delimiters {#sec-big}
+
+$$
+R \bigl( \partial_R f \, \partial_Z g - \partial_Z f \, \partial_R g \bigr)
++ \Bigl[ x^2 , \frac{a}{b} \Bigr]
++ \bigl\| v \bigr\| + \bigl\langle u, v \bigr\rangle + \Bigl. \frac{\partial f}{\partial x} \Bigr|_{x=0} .
+$$ {#eq-big}
+
 # Unchanged constructs {#sec-unchanged}
 
 $$

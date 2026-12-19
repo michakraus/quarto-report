@@ -32,6 +32,57 @@ local UNITS = { em = true, pt = true, mm = true, cm = true, ["in"] = true }
 
 local PLACEHOLDER = "QZPHQ"
 
+-- The fixed delimiter sizes of `\big`, `\Big`, `\bigg` and `\Bigg`, with an
+-- optional `l`, `m` or `r`, and the Typst code of each delimiter they take.
+-- Pandoc writes these as a scaled glyph, whose box keeps its unscaled width,
+-- so a gap opens beside the delimiter; `lr` with a size sets it like TeX.
+local BIG_SIZES = { big = "1.2em", Big = "1.8em", bigg = "2.4em", Bigg = "3em" }
+
+local BIG_DELIMITERS = {
+  ["("] = "\\(",
+  [")"] = "\\)",
+  ["["] = "\\[",
+  ["]"] = "\\]",
+  ["|"] = "|",
+  ["/"] = "/",
+  ["\\{"] = "\\{",
+  ["\\}"] = "\\}",
+  ["\\lbrace"] = "\\{",
+  ["\\rbrace"] = "\\}",
+  ["\\|"] = "‖",
+  ["\\Vert"] = "‖",
+  ["\\lVert"] = "‖",
+  ["\\rVert"] = "‖",
+  ["\\vert"] = "|",
+  ["\\lvert"] = "|",
+  ["\\rvert"] = "|",
+  ["\\langle"] = "chevron.l",
+  ["\\rangle"] = "chevron.r",
+  ["\\lfloor"] = "floor.l",
+  ["\\rfloor"] = "floor.r",
+  ["\\lceil"] = "ceil.l",
+  ["\\rceil"] = "ceil.r",
+}
+
+--- Reads the delimiter that follows a `\big` command at position `i` of `s`.
+--- Returns its Typst code ("" for the empty delimiter `.`) and the position
+--- after it, or nil when it is not a delimiter of `BIG_DELIMITERS`.
+local function big_delimiter(s, i)
+  i = s:find("%S", i)
+  if not i then
+    return nil
+  end
+  if s:sub(i, i) == "." then
+    return "", i + 1
+  end
+  local token = s:match("^\\%a+", i) or s:sub(i, i + (s:sub(i, i) == "\\" and 1 or 0))
+  local code = BIG_DELIMITERS[token]
+  if not code then
+    return nil
+  end
+  return code, i + #token
+end
+
 --- Reads the brace group that starts at or after position `i` of `s`.
 --- Returns its inner text and the position after the closing brace, or nil
 --- when the next non-space character is not an opening brace.
@@ -121,6 +172,15 @@ local function rewrite(tex)
             out[#out + 1] = "\\" .. name
             i = after
           end
+        elseif BIG_SIZES[name:match("^(%a-)[lmr]?$") or ""] and big_delimiter(tex, after) then
+          local size = BIG_SIZES[name:match("^(%a-)[lmr]?$")]
+          local code, next_i = big_delimiter(tex, after)
+          if code == "" then
+            out[#out + 1] = placeholder("")
+          else
+            out[#out + 1] = placeholder("lr(" .. code .. ", size: #" .. size .. ")")
+          end
+          i = next_i
         elseif name == "operatorname" then
           local arg, next_i = brace_group(tex, arg_start)
           local text = arg and arg:gsub("\\[,;: ]", " ")
