@@ -43,6 +43,16 @@ expect 'op("arg min", limits: #true)' '\operatorname*'
 expect '<eq-spaces>' 'equation label kept'
 expect '<eq-limits>' 'equation label kept'
 expect 'cases(delim: "{"' 'cases unchanged'
+expect 'lr(\(, size: #1.2em)' '\bigl( as a fixed-size delimiter'
+expect 'lr(\), size: #1.2em)' '\bigr) as a fixed-size delimiter'
+expect 'lr(\[, size: #1.8em)' '\Bigl[ as a fixed-size delimiter'
+expect 'lr(‖, size: #1.2em)' '\bigl\| as a fixed-size delimiter'
+expect 'lr(chevron.l, size: #1.2em)' '\bigl\langle as a fixed-size delimiter'
+expect 'lr(|, size: #1.8em)' '\Bigr| as a fixed-size delimiter'
+reject '#scale(x:' 'a scaled delimiter glyph'
+expect '<eq-big>' 'equation label kept'
+expect '#show heading: set text(hyphenate: false)' 'headings not hyphenated'
+expect '#show table.cell: set par(justify: false)' 'table cells ragged right'
 
 if [ "$failures" -ne 0 ]; then
   echo "$failures check(s) failed"

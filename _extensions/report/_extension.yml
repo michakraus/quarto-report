@@ -13,6 +13,8 @@ contributes:
         - provenance.lua
         - path: typst-math.lua
           at: post-render
+        - path: typst-layout.lua
+          at: post-render
     html:
       toc: true
       toc-location: left

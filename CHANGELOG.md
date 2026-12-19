@@ -13,6 +13,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `report-dark.scss`, on top of Bootswatch `cosmo`. A book with a docked sidebar has the
   sidebar at the left edge of the window and the text centred to its right.
 - README: how to make a report with one page per section as a Quarto book.
+- `typst-layout.lua`, layout rules for the PDF: headings are not hyphenated,
+  captions are set flush left, and table cells are set ragged right. In a book,
+  the numbers of equations, figures and tables carry the number or letter of
+  their chapter, "(3.2)" and "Table D.1", since Quarto restarts them in every
+  chapter.
+
+### Fixed
+
+- `\big`, `\Big`, `\bigg` and `\Bigg` delimiters, with or without `l`, `m` or
+  `r`, no longer leave a gap beside them in the PDF: `typst-math.lua` writes
+  them as `lr(..., size: ...)` instead of Pandoc's scaled glyph.
 
 ### Changed
 
