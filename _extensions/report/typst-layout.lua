@@ -2,8 +2,9 @@
 ---
 --- Every PDF: headings are not hyphenated, captions are set flush left (a
 --- justified caption of several lines otherwise ends in a centred last line),
---- and table cells are set ragged right, since narrow justified columns open
---- wide gaps between words.
+--- table cells are set ragged right, since narrow justified columns open wide
+--- gaps between words, and a long table breaks across pages instead of leaving
+--- the rest of the page before it empty.
 ---
 --- A book: Quarto resets the counters of equations, figures and tables at each
 --- chapter but prints the numbers without the chapter, so "Equation 3" names a
@@ -19,6 +20,7 @@ local LAYOUT = [[
 #show heading: set text(hyphenate: false)
 #show figure.caption: set align(start)
 #show table.cell: set par(justify: false)
+#show figure.where(kind: "quarto-float-tbl"): set block(breakable: true)
 ]]
 
 local CHAPTER_NUMBERING = [[

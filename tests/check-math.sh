@@ -53,6 +53,7 @@ reject '#scale(x:' 'a scaled delimiter glyph'
 expect '<eq-big>' 'equation label kept'
 expect '#show heading: set text(hyphenate: false)' 'headings not hyphenated'
 expect '#show table.cell: set par(justify: false)' 'table cells ragged right'
+expect 'kind: "quarto-float-tbl"): set block(breakable: true)' 'tables break across pages'
 
 if [ "$failures" -ne 0 ]; then
   echo "$failures check(s) failed"
