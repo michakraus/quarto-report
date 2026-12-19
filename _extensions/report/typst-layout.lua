@@ -39,7 +39,12 @@ local CHAPTER_NUMBERING = [[
   let el = it.element
   if el == none or el.func() != math.equation { return it }
   let n = counter(math.equation).at(el.location()).first()
-  link(el.location(), [#it.supplement~#report-chapter(n, loc: el.location())])
+  let number = report-chapter(n, loc: el.location())
+  if it.supplement == [] or it.supplement == none {
+    link(el.location(), number)
+  } else {
+    link(el.location(), [#it.supplement~#number])
+  }
 }
 ]]
 
