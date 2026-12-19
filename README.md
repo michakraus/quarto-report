@@ -26,6 +26,20 @@ Update the format of an existing report with
 | a mark for passages that an AI system wrote: `::: {.ai by="…"}`, removed with `ai-marks: false` | `provenance.lua` |
 | one set of math macros for HTML and PDF | `\newcommand` in `_macros.qmd`, expanded by Pandoc |
 | the same citation style in HTML and PDF | `citeproc: true` |
+| a light and a dark HTML theme in the style of VitePress, with a switch between them | `report.scss`, `report-dark.scss` |
+
+## A report with one page per section
+
+A long report can be a Quarto book: `project: type: book` with the sections
+under `book: chapters` and the appendices under `book: appendices`. The HTML
+then has one page per section and lists the sections and the appendices in the
+left sidebar; the PDF stays one document. Give the book `output-file: index`,
+so that the PDF is `index.pdf`, as the workflow expects. Set `toc: false` for
+`report-html`, leave out `other-links`, and link the PDF from the sidebar with
+`book: sidebar: tools`. With `book: sidebar: style: docked`, the theme puts the
+sidebar at the left edge of the window and centres the text to its right. Each chapter includes the macros with
+`{{< include /_macros.qmd >}}`, and its image paths are relative to the
+chapter's own file.
 
 `tests/math.qmd` holds every construct that the filter repairs, and
 `tests/check-math.sh` checks the generated Typst. `tests/check-math.sh typst`

@@ -1,0 +1,156 @@
+/*-- scss:defaults --*/
+
+// A light theme in the style of the VitePress default theme.
+$font-family-sans-serif: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif !default;
+$font-family-monospace: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono",
+  monospace !default;
+$font-size-root: 16px !default;
+$line-height-base: 1.75 !default;
+
+$body-bg: #ffffff !default;
+$body-color: #3c3c43 !default;
+$primary: #3451b2 !default;
+$link-color: #3451b2 !default;
+$headings-color: #213547 !default;
+$headings-font-weight: 600 !default;
+$border-color: #e2e2e3 !default;
+
+$sidebar-bg: #f6f6f7 !default;
+$sidebar-fg: #3c3c43 !default;
+$sidebar-hl: #3451b2 !default;
+$sidebar-border: false !default;
+
+$navbar-bg: #ffffff !default;
+$navbar-fg: #3c3c43 !default;
+$navbar-hl: #3451b2 !default;
+
+$code-bg: #f6f6f7 !default;
+$code-color: #476582 !default;
+
+/*-- scss:rules --*/
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main.content {
+  max-width: 784px;
+}
+
+h1, .h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+h2, .h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $border-color;
+  border-bottom: none;
+}
+
+h3, .h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  margin-top: 2rem;
+}
+
+.header-section-number {
+  color: inherit;
+}
+
+.quarto-title .title {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.quarto-title .subtitle {
+  color: #67676c;
+  font-weight: 400;
+}
+
+// Sidebar: a quiet grey column, groups in semi-bold, the active page in the accent colour.
+#quarto-sidebar {
+  border-right: 1px solid $border-color;
+}
+
+// A book (`sidebar: style: docked`) on a wide screen: the sidebar, 280px wide, touches the
+// left edge of the window, and the text column is centred in the space to its right.
+@media (min-width: 992px) {
+  body.docked .page-columns,
+  body.docked.fullcontent .page-columns,
+  body.docked.slimcontent .page-columns {
+    grid-template-columns:
+      [screen-start screen-start-inset page-start page-start-inset body-start-outset] 280px
+      [body-start] minmax(3em, 1fr)
+      [body-content-start] minmax(500px, 820px)
+      [body-content-end] minmax(3em, 1fr)
+      [body-end body-end-outset page-end-inset page-end screen-end-inset] 0
+      [screen-end];
+  }
+}
+
+.sidebar-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $headings-color;
+}
+
+.sidebar-navigation .sidebar-item {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-item-text {
+  font-weight: 600;
+  color: $headings-color;
+}
+
+.sidebar-navigation .sidebar-link.active,
+.sidebar-navigation .sidebar-link.active .menu-text {
+  color: $primary;
+  font-weight: 500;
+}
+
+.sidebar-navigation .sidebar-item-section {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid $border-color;
+}
+
+// Tables: thin rules, header in semi-bold, no zebra.
+table {
+  font-size: 0.9rem;
+}
+
+thead th {
+  font-weight: 600;
+  border-bottom: 1px solid $border-color;
+}
+
+// Figures and captions.
+figure figcaption, .figure-caption, .table-caption, caption {
+  font-size: 0.875rem;
+  color: #67676c;
+}
+
+// Page navigation at the bottom, as cards.
+.page-navigation .nav-page {
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.page-navigation .nav-page:hover {
+  border-color: $primary;
+}
+
+code {
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}

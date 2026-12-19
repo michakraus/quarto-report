@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A light and a dark HTML theme in the style of VitePress: `report.scss` and
+  `report-dark.scss`, on top of Bootswatch `cosmo`. A book with a docked sidebar has the
+  sidebar at the left edge of the window and the text centred to its right.
+- README: how to make a report with one page per section as a Quarto book.
+
+### Changed
+
+- The PDF link of the HTML moves from the format to the template's
+  `_quarto.yml`, so that a book can link the PDF from its sidebar instead.
+
 - The `report` format: `report-html` and `report-typst`, with New Computer
   Modern for text and math in the PDF and the same citation style in both.
 - `typst-math.lua`, which repairs the Typst translation of `\;`, `\!`,
