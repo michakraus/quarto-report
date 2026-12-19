@@ -1,0 +1,50 @@
+---
+title: "Math translation test"
+subtitle: "Every TeX construct whose Typst translation is known to fail"
+format:
+  report-typst:
+    keep-typ: true
+  report-html: default
+---
+
+\newcommand{\pbra}[2]{\left\{ #1 , #2 \right\}}
+\newcommand{\fracd}[2]{\frac{\delta #1}{\delta #2}}
+
+# Spaces {#sec-spaces}
+
+Thick space: $a \; b$. Negative thin space: $a \! b$.
+Medium space: $a \: b$. Thin space: $a \, b$. Quad: $a \quad b$.
+Explicit space: $a \hspace{0.5em} b$ and $a \mspace{9mu} b$.
+
+$$
+\mathbb{J}_{ij}(u) = \sqrt{u_i} \; \mathbb{K}_{ij} \, \sqrt{u_j} .
+$$ {#eq-spaces}
+
+# Limits {#sec-limits}
+
+$$
+\pbra{\mathcal{A}}{\mathcal{B}} = \int \limits_{\Omega} u \, \fracd{\mathcal{A}}{u} \, \fracd{\mathcal{B}}{u} \, \mathrm{d} x
++ \oint\limits_{\partial \Omega} f \, \mathrm{d} s
++ \int_0^1 g \, \mathrm{d} t .
+$$ {#eq-limits}
+
+Inline sum without limits $\sum\nolimits_{k=1}^{N} a_k$ and display sum without limits:
+
+$$
+\sum\nolimits_{k=1}^{N} a_k = \prod_{k=1}^{N} b_k .
+$$ {#eq-nolimits}
+
+# Norms and operators {#sec-norms}
+
+Norm: $\| z_n - z(t_n) \| \le C h$. Paired form: $\lVert z \rVert \le 1$. Growing form: $\left\| \frac{z}{2} \right\| \le 1$.
+Operator: $\operatorname{tr} A = \sum_i A_{ii}$ and $\operatorname*{arg\,min}_x f$.
+
+# Unchanged constructs {#sec-unchanged}
+
+$$
+f(x) = \begin{cases} x^2 & x \ge 0 \\ -x & x < 0 \end{cases}
+\qquad
+\mathbb{J} = \begin{pmatrix} 0 & \mathbb{1} \\ -\mathbb{1} & 0 \end{pmatrix} .
+$$ {#eq-unchanged}
+
+Equations @eq-spaces, @eq-limits, @eq-nolimits and @eq-unchanged must keep their numbers.

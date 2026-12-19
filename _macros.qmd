@@ -1,0 +1,12 @@
+<!--
+Math macros of this report. Pandoc expands them before it writes HTML or Typst,
+so one definition serves both outputs. Use plain \newcommand, without
+\ensuremath or other text-mode commands.
+-->
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\dx}{\,\dd x}
+\newcommand{\fracd}[2]{\frac{\delta #1}{\delta #2}}
+\newcommand{\fracp}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\functional}[1]{\mathcal{#1}}
+\newcommand{\pbra}[2]{\left\{ #1 , #2 \right\}}

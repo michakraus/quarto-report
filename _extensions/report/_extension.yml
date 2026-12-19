@@ -1,0 +1,36 @@
+title: Report
+author: Michael Kraus
+version: 0.1.0
+quarto-required: ">=1.11.0"
+contributes:
+  formats:
+    common:
+      number-sections: true
+      citeproc: true
+      link-citations: true
+      filters:
+        - qed.lua
+        - provenance.lua
+        - path: typst-math.lua
+          at: post-render
+    html:
+      toc: true
+      toc-location: left
+      html-math-method: mathjax
+      css: report.css
+      code-tools: false
+      format-links: false
+      other-links:
+        - text: PDF
+          href: index.pdf
+          icon: file-pdf
+    typst:
+      papersize: a4
+      fontsize: 11pt
+      mainfont: New Computer Modern
+      margin:
+        x: 2.8cm
+        y: 2.8cm
+      section-numbering: "1.1"
+      linkcolor: "#1f4e79"
+      citecolor: "#1f4e79"

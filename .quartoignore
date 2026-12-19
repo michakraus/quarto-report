@@ -1,0 +1,7 @@
+tests/
+.github/workflows/render.yml
+.github/workflows/test.yml
+README.md
+CHANGELOG.md
+KNOWN_ISSUES.md
+LICENSE

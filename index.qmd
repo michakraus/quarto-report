@@ -1,0 +1,61 @@
+---
+title: "Title of the Report"
+subtitle: "Optional subtitle"
+author:
+  - name: Michael Kraus
+    affiliations:
+      - Max-Planck-Institut für Plasmaphysik
+      - Technische Universität München
+date: last-modified
+abstract: |
+  One paragraph: the question, the method, the main result, and its conditions.
+keywords: [keyword one, keyword two]
+bibliography: references.bib
+ai-marks: true
+---
+
+{{< include _macros.qmd >}}
+
+# Introduction {#sec-introduction}
+
+State the question and why it matters. Cite with `[@key]`, for example
+[@HairerLubichWanner:2006, Chapter VI].
+
+# Background {#sec-background}
+
+Number an equation with a label and refer to it as @eq-bracket:
+
+$$
+\pbra{\functional{A}}{\functional{B}} = \int\limits_{\Omega} u \left( \fracd{\functional{A}}{u} \fracp{}{x} \fracd{\functional{B}}{u} - \fracd{\functional{B}}{u} \fracp{}{x} \fracd{\functional{A}}{u} \right) \dx .
+$$ {#eq-bracket}
+
+::: {#thm-example}
+## Name of the theorem
+
+State the theorem.
+:::
+
+::: {.proof}
+Give the proof, or cite the script in `scripts/` that checks the claim.
+:::
+
+# Results {#sec-results}
+
+::: {.ai by="Claude"}
+A passage that an AI system wrote carries this mark until a human author has
+read and accepted it. Then remove the div, and keep the text.
+:::
+
+# Conclusions {#sec-conclusions}
+
+State what the results show, and under which conditions.
+
+# Contributions and use of AI {.unnumbered}
+
+Name each author's contribution. Name each AI system that wrote or checked part
+of this report, what it did, and how a human author checked its work.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

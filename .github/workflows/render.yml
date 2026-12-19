@@ -1,0 +1,87 @@
+name: render
+
+# Reusable workflow of every report repository: render the Quarto project to
+# HTML and PDF, keep both as artifacts, and on request deploy the site to GitHub
+# Pages and attach the PDF to a GitHub Release.
+#
+# The render executes no code. A report that runs code commits `_freeze/`, and
+# Quarto reuses the frozen results.
+#
+# A caller grants the permissions of the jobs it enables: `pages: write` and
+# `id-token: write` for `deploy`, `contents: write` for `release`.
+on:
+  workflow_call:
+    inputs:
+      quarto-version:
+        description: Quarto version to install
+        type: string
+        default: "1.11.9"
+      deploy:
+        description: Deploy the rendered site to GitHub Pages
+        type: boolean
+        default: false
+      release:
+        description: Attach the PDF to a GitHub Release of the pushed tag
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
+        with:
+          version: ${{ inputs.quarto-version }}
+      - name: Render HTML and PDF
+        run: quarto render
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pdf
+          path: _site/*.pdf
+          if-no-files-found: error
+
+  deploy:
+    if: inputs.deploy
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  release:
+    if: inputs.release && startsWith(github.ref, 'refs/tags/')
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pdf
+      - name: Create the release with the PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          name="${GH_REPO#*/}-${TAG}.pdf"
+          mv index.pdf "$name"
+          gh release create "$TAG" "$name" --verify-tag --title "$TAG" --generate-notes

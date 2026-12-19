@@ -1,0 +1,30 @@
+name: publish
+
+# A push to main renders the report and keeps HTML and PDF as artifacts; nothing
+# is published. A tag `v*` also deploys the site to GitHub Pages and attaches the
+# PDF to a release. A GitHub Pages site is public even when the repository is
+# private, so a draft stays off Pages until its first tag.
+#
+# Tag deploys need a rule for `v*` under Settings → Environments → github-pages
+# → Deployment branches and tags.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    # The format repository holds this file as part of the template only.
+    if: github.repository != 'michakraus/quarto-report'
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: michakraus/quarto-report/.github/workflows/render.yml@v0
+    with:
+      deploy: ${{ startsWith(github.ref, 'refs/tags/v') }}
+      release: ${{ startsWith(github.ref, 'refs/tags/v') }}

@@ -1,0 +1,7 @@
+project:
+  type: default
+  output-dir: _site
+
+format:
+  report-html: default
+  report-typst: default

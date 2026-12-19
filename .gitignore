@@ -1,0 +1,6 @@
+/.quarto/
+/_site/
+tests/*.typ
+*.pdf
+
+**/*.quarto_ipynb

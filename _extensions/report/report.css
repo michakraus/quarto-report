@@ -1,0 +1,22 @@
+/* End-of-proof box, added by qed.lua. */
+.qed {
+  float: right;
+}
+
+/* Passages that an AI system wrote, marked by provenance.lua. */
+.ai {
+  border-left: 3px solid #5b8db8;
+  padding-left: 0.8em;
+  margin-bottom: 1em;
+}
+
+.ai::before {
+  content: "AI-written";
+  display: block;
+  font-size: 0.8em;
+  color: #5b8db8;
+}
+
+.ai[data-by]::before {
+  content: "AI-written · " attr(data-by);
+}

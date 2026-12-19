@@ -1,0 +1,27 @@
+name: test
+
+# Checks the report format itself: the math test page must translate every
+# known construct correctly, and the template must render to HTML and PDF.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
+        with:
+          version: "1.11.9"
+      - name: Math translation checks
+        run: tests/check-math.sh
+      - name: Render the template
+        run: quarto render
