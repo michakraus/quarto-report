@@ -3,5 +3,9 @@ project:
   output-dir: _site
 
 format:
-  report-html: default
+  report-html:
+    other-links:
+      - text: PDF
+        href: index.pdf
+        icon: file-pdf
   report-typst: default

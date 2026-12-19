@@ -17,13 +17,16 @@ contributes:
       toc: true
       toc-location: left
       html-math-method: mathjax
+      theme:
+        light: [cosmo, report.scss]
+        dark: [cosmo, report.scss, report-dark.scss]
       css: report.css
       code-tools: false
       format-links: false
-      other-links:
-        - text: PDF
-          href: index.pdf
-          icon: file-pdf
+      grid:
+        sidebar-width: 280px
+        body-width: 820px
+        margin-width: 120px
     typst:
       papersize: a4
       fontsize: 11pt

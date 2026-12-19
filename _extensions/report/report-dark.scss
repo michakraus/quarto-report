@@ -1,0 +1,34 @@
+/*-- scss:defaults --*/
+
+// Dark variant, in the style of the VitePress dark theme. Loaded after report.scss.
+$body-bg: #1b1b1f;
+$body-color: rgba(255, 255, 245, 0.86);
+$primary: #a8b1ff;
+$link-color: #a8b1ff;
+$headings-color: rgba(255, 255, 245, 0.92);
+$border-color: #2e2e32;
+
+$sidebar-bg: #161618;
+$sidebar-fg: rgba(235, 235, 245, 0.6);
+$sidebar-hl: #a8b1ff;
+
+$navbar-bg: #1b1b1f;
+$navbar-fg: rgba(235, 235, 245, 0.6);
+$navbar-hl: #a8b1ff;
+
+$code-bg: #202127;
+$code-color: #c9def1;
+
+/*-- scss:rules --*/
+
+// Figures are drawn on white; keep them on a light card.
+figure img, .quarto-figure img {
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.quarto-title .subtitle,
+figure figcaption, .figure-caption, .table-caption, caption {
+  color: rgba(235, 235, 245, 0.6);
+}
