@@ -10,7 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A light and a dark HTML theme in the style of VitePress: `report.scss` and
-  `report-dark.scss`, on top of Bootswatch `cosmo`.
+  `report-dark.scss`, on top of Bootswatch `cosmo`. A book with a docked sidebar has the
+  sidebar at the left edge of the window and the text centred to its right.
 - README: how to make a report with one page per section as a Quarto book.
 
 ### Changed

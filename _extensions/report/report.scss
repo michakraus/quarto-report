@@ -79,6 +79,22 @@ h3, .h3 {
   border-right: 1px solid $border-color;
 }
 
+// A book (`sidebar: style: docked`) on a wide screen: the sidebar, 280px wide, touches the
+// left edge of the window, and the text column is centred in the space to its right.
+@media (min-width: 992px) {
+  body.docked .page-columns,
+  body.docked.fullcontent .page-columns,
+  body.docked.slimcontent .page-columns {
+    grid-template-columns:
+      [screen-start screen-start-inset page-start page-start-inset body-start-outset] 280px
+      [body-start] minmax(3em, 1fr)
+      [body-content-start] minmax(500px, 820px)
+      [body-content-end] minmax(3em, 1fr)
+      [body-end body-end-outset page-end-inset page-end screen-end-inset] 0
+      [screen-end];
+  }
+}
+
 .sidebar-title {
   font-size: 1rem;
   font-weight: 600;

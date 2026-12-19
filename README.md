@@ -36,7 +36,8 @@ then has one page per section and lists the sections and the appendices in the
 left sidebar; the PDF stays one document. Give the book `output-file: index`,
 so that the PDF is `index.pdf`, as the workflow expects. Set `toc: false` for
 `report-html`, leave out `other-links`, and link the PDF from the sidebar with
-`book: sidebar: tools`. Each chapter includes the macros with
+`book: sidebar: tools`. With `book: sidebar: style: docked`, the theme puts the
+sidebar at the left edge of the window and centres the text to its right. Each chapter includes the macros with
 `{{< include /_macros.qmd >}}`, and its image paths are relative to the
 chapter's own file.
 
